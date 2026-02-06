@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💛</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background:
+      linear-gradient(rgba(255,192,203,0.75), rgba(255,192,203,0.75)),
+      url("https://images.unsplash.com/photo-1501973801540-537f08ccae7b");
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    width: 420px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+h1 {
+    color: #e75480;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+}
+
+button {
+    border: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#yesBtn {
+    background: #ffcc00;
+    color: white;
+}
+
+#noBtn {
+    background: #ff6f91;
+    color: white;
+}
+
+.sticker, .final {
+    display: none;
+    margin-top: 25px;
+}
+
+.final img {
+    width: 100%;
+    border-radius: 20px;
+    margin-top: 15px;
+}
+
+.heart {
+    position: fixed;
+    font-size: 22px;
+    animation: float 2s ease-out forwards;
+}
+
+@keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-150px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Will you be my Valentine? 🌻</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💛</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+
+    <div id="cry" class="sticker">
+        <h2>Please don’t say no 🥺</h2>
+    </div>
+
+    <div id="final" class="final">
+        <h2>I Love You Hunnie Forever 💛</h2>
+        <img src="us.jpg" alt="Our Photo">
+    </div>
+</div>
+
+<audio autoplay loop>
+    <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const cry = document.getElementById("cry");
+const final = document.getElementById("final");
+
+let yesSize = 20;
+let noScale = 1;
+
+yesBtn.onclick = () => {
+    final.style.display = "block";
+    cry.style.display = "none";
+    explodeHearts();
+};
+
+noBtn.onclick = () => {
+    cry.style.display = "block";
+    noScale -= 0.15;
+    yesSize += 4;
+
+    if (noScale < 0.3) noScale = 0.3;
+    noBtn.style.transform = `scale(${noScale})`;
+    yesBtn.style.fontSize = yesSize + "px";
+};
+
+function explodeHearts() {
+    for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "20px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+    }
+}
+</script>
+
+</body>
+</html>
